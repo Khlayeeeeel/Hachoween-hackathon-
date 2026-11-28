@@ -78,4 +78,8 @@ def test_ulb_benchmark_interface(benchmark_client: TestClient) -> None:
     assert 0 <= payload["xgboost"]["score"] <= 1
     assert 0 <= payload["isolation_forest"]["score"] <= 1
     assert len(payload["transformed_features"]) == 32
+    isolation_info = info.json()["models"]["isolation_forest"]
+    assert isolation_info["estimators"] == 10
+    assert isolation_info["max_samples"] == 100
+    assert len(isolation_info["selected_features"]) == 4
     assert benchmark_client.get("/demo/").status_code == 200

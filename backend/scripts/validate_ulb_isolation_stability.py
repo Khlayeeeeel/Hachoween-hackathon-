@@ -77,14 +77,31 @@ def main() -> None:
         }
         print(f"{name}={json.dumps(summary[name])}", flush=True)
 
+    baseline = summary["v2_baseline"]
+    eligible = {
+        name: metrics
+        for name, metrics in summary.items()
+        if name != "v2_baseline" and metrics["mean_pr_auc"] >= baseline["mean_pr_auc"] and metrics["mean_f1"] >= baseline["mean_f1"]
+    }
+    selected_name = max(
+        eligible,
+        key=lambda name: (
+            2.0 * eligible[name]["mean_pr_auc"] * eligible[name]["mean_f1"] / (eligible[name]["mean_pr_auc"] + eligible[name]["mean_f1"]),
+            -eligible[name]["mean_score_ms_per_10k"],
+            -eligible[name]["mean_model_megabytes"],
+        ),
+    )
     payload = {
+        "selection_policy": "beat_v2_mean_pr_auc_and_f1_then_maximize_harmonic_quality_with_efficiency_tiebreaks",
         "test_partition_used": False,
         "seeds": seeds,
         "configurations": configurations,
+        "selected": {"name": selected_name, **configurations[selected_name], **summary[selected_name]},
         "summary": summary,
         "results": results,
     }
     output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    print(f"SELECTED={json.dumps(payload['selected'])}", flush=True)
 
 
 if __name__ == "__main__":

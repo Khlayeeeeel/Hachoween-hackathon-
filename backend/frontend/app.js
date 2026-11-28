@@ -45,6 +45,7 @@ function renderInfo(info) {
   $("xgb-threshold-text").textContent = Number(xgb.threshold).toFixed(6);
   $("if-threshold-text").textContent = Number(isolation.threshold).toFixed(6);
   $("if-features-text").textContent = isolation.selected_features.join(", ");
+  $("if-configuration-text").textContent = `${number(isolation.estimators)} trees with ${number(isolation.max_samples)} samples per tree`;
   $("workflow").innerHTML = info.workflow.map((item, index) => `<div class="pipeline-step"><span>0${index + 1}</span><strong>${item.split(".")[0]}</strong><p>${item}</p></div>`).join("");
   const maxImportance = Math.max(...xgb.top_global_features.map((item) => item.importance));
   $("feature-importance").innerHTML = xgb.top_global_features.map((item) => `

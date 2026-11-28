@@ -43,11 +43,11 @@ class ULBBenchmarkConfig:
     seed: int = 42
     train_fraction: float = 0.60
     validation_fraction: float = 0.20
-    anomaly_estimators: int = 300
+    anomaly_estimators: int = 150
     anomaly_contamination: str | float = "auto"
-    anomaly_max_samples: int = 4_096
+    anomaly_max_samples: int = 2_048
     anomaly_max_features: float = 1.0
-    anomaly_feature_count: int = 6
+    anomaly_feature_count: int = 4
     anomaly_feature_selection_rows: int = 100_000
     anomaly_train_on_normals_only: bool = True
     fraud_estimators: int = 300
@@ -273,7 +273,7 @@ def train_ulb_benchmark(
     anomaly_metrics = evaluate_scores(split.test["Class"].to_numpy(dtype=int), anomaly_test_scores, anomaly_threshold)
     anomaly_metadata: dict[str, object] = {
         "model": "isolation_forest_novelty_ulb_benchmark",
-        "model_version": "2.0.0-ulb",
+        "model_version": "2.1.0-ulb-efficient",
         "source": ULB_SOURCE_URL,
         "license": "DbCL-1.0",
         "evaluation_note": (
@@ -288,10 +288,14 @@ def train_ulb_benchmark(
             "ranking": anomaly_feature_ranking,
         },
         "hyperparameter_selection": {
-            "objective": "validation_pr_auc_then_f1",
-            "candidate_count": 24,
+            "objective": "multi_seed_validation_quality_stability_and_runtime",
+            "candidate_count": 41,
+            "stability_seeds": [17, 29, 42, 71, 101],
             "test_labels_used_for_selection": False,
-            "search_report": "artifacts/benchmarks/ulb/isolation_optimization.json",
+            "search_reports": [
+                "artifacts/benchmarks/ulb/isolation_efficiency.json",
+                "artifacts/benchmarks/ulb/isolation_stability.json",
+            ],
         },
         "fit_rows": len(anomaly_fit),
         "fit_frauds": int(anomaly_fit["Class"].sum()),

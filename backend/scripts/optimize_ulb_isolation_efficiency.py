@@ -125,7 +125,7 @@ def main() -> None:
     results.append(baseline)
     best_quality = max(float(item["quality_harmonic_mean"]) for item in results)
     eligible = [item for item in results if float(item["quality_harmonic_mean"]) >= best_quality * 0.99]
-    selected = min(
+    screening_selected = min(
         eligible,
         key=lambda item: (
             int(item["estimators"]),
@@ -138,13 +138,13 @@ def main() -> None:
         "selection_policy": "lowest_complexity_within_one_percent_of_best_validation_harmonic_pr_auc_f1",
         "test_partition_used": False,
         "base_config": asdict(base_config),
-        "selected": selected,
+        "screening_selected": screening_selected,
         "current_baseline": baseline,
         "best_quality": best_quality,
         "candidates": results,
     }
     output_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"SELECTED={json.dumps(selected)}", flush=True)
+    print(f"SCREENING_SELECTED={json.dumps(screening_selected)}", flush=True)
 
 
 if __name__ == "__main__":

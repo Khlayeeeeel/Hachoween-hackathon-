@@ -49,7 +49,7 @@ The XGBoost result is unusually high because the synthetic suspicious rules deli
 
 ## Real-data ULB benchmark
 
-The separate ULB benchmark uses 283,726 deduplicated, chronologically ordered real anonymized credit-card transactions. On its future test partition, XGBoost achieved 99.9489% accuracy, 88.14% precision, 70.27% recall, 78.20% F1, and 79.28% PR-AUC. The improved semi-supervised Isolation Forest achieved 99.8661% accuracy, 48.94% precision, 62.16% recall, 54.76% F1, and 57.73% PR-AUC. Its v1 F1 was only 17.84%. The always-normal baseline was already 99.8696% accurate, demonstrating why accuracy alone is misleading.
+The separate ULB benchmark uses 283,726 deduplicated, chronologically ordered real anonymized credit-card transactions. On its future test partition, XGBoost achieved 99.9489% accuracy, 88.14% precision, 70.27% recall, 78.20% F1, and 79.28% PR-AUC. The efficiency-tuned semi-supervised Isolation Forest achieved 99.8855% accuracy, 56.16% precision, 55.41% recall, 55.78% F1, and 55.84% PR-AUC. It uses four features and 150 trees; its original v1 F1 was only 17.84%. The always-normal baseline was already 99.8696% accurate, demonstrating why accuracy alone is misleading.
 
 Reproduce it with:
 

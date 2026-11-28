@@ -38,7 +38,9 @@ The first 60% trains models, the next 20% selects features/hyperparameters/decis
 
 Features are PCA components `V1`–`V28`, log-transformed amount, elapsed days, and cyclical hour-of-day. Identifiers are unavailable in this anonymized dataset, so customer-group separation cannot be tested. This limitation is one reason the result is a benchmark rather than production validation.
 
-Isolation Forest v2 is a **semi-supervised novelty detector**, not a purely unsupervised model. Mutual Information computed on a deterministic sample of 100,000 training rows selected `V17`, `V14`, `V12`, `V10`, `V11`, and `V16`. The forest then fits 300 trees only on the 169,893 known-normal training rows, with 4,096 samples per tree, `max_features=1.0`, automatic contamination offset, and seed 42. A 24-candidate search compared feature counts, normal-only versus mixed fitting, sample counts, and feature subsampling using validation PR-AUC and F1; test labels were not used for this selection. The alert threshold is selected on validation F1.
+Isolation Forest v2.1 is a **semi-supervised novelty detector**, not a purely unsupervised model. Mutual Information computed on a deterministic sample of 100,000 training rows selected `V17`, `V14`, `V12`, and `V10`. The forest then fits 150 trees only on the 169,893 known-normal training rows, with 2,048 samples per tree, `max_features=1.0`, automatic contamination offset, and seed 42.
+
+The efficiency search evaluated 41 configurations on validation data and measured PR-AUC, F1, fit time, scoring latency, and serialized size. The finalists were then compared across seeds 17, 29, 42, 71, and 101. The selected configuration averaged 58.17% validation PR-AUC and 61.11% F1. In the final same-run comparison with the previous six-feature/300-tree baseline, mean scoring latency fell from 136.7 to 63.5 milliseconds per 10,000 rows, mean fit time from 1.80 to 0.88 seconds, and the serialized forest from 13.14 to 4.34 MB. Absolute timings vary by machine and system load; the report preserves the measured run. Test labels were not used for selection. The alert threshold is selected on validation F1.
 
 XGBoost uses 300 trees, learning rate 0.05, class weighting 496.76, seed 42, and validation PR-AUC to choose depth 5 over depth 3. Its F1 decision threshold is also selected only on validation data.
 
@@ -48,18 +50,18 @@ The test set contains 56,746 transactions and 74 frauds. Predicting every transa
 
 | Metric | Isolation Forest | XGBoost |
 |---|---:|---:|
-| Accuracy | 99.8661% | 99.9489% |
+| Accuracy | 99.8855% | 99.9489% |
 | Always-normal accuracy | 99.8696% | 99.8696% |
-| Balanced accuracy | 81.04% | 85.13% |
-| Precision | 48.94% | 88.14% |
-| Recall | 62.16% | 70.27% |
-| F1 | 54.76% | 78.20% |
-| ROC-AUC | 97.25% | 97.25% |
-| PR-AUC | 57.73% | 79.28% |
-| False-positive rate | 0.0847% | 0.0124% |
-| Alerts | 94 | 59 |
+| Balanced accuracy | 77.67% | 85.13% |
+| Precision | 56.16% | 88.14% |
+| Recall | 55.41% | 70.27% |
+| F1 | 55.78% | 78.20% |
+| ROC-AUC | 97.90% | 97.25% |
+| PR-AUC | 55.84% | 79.28% |
+| False-positive rate | 0.0565% | 0.0124% |
+| Alerts | 73 | 59 |
 
-Isolation Forest confusion matrix: `[[56624, 48], [28, 46]]`. It detected 46 of 74 frauds and generated 48 false alerts. Relative to v1, F1 increased from 17.84% to 54.76%, PR-AUC from 6.85% to 57.73%, and false positives fell from 314 to 48.
+Isolation Forest confusion matrix: `[[56640, 32], [33, 41]]`. It detected 41 of 74 frauds and generated 32 false alerts. Relative to the six-feature v2 model, v2.1 increased precision from 48.94% to 56.16%, increased F1 from 54.76% to 55.78%, and reduced false positives from 48 to 32. The efficiency trade-off is lower recall (62.16% to 55.41%) and slightly lower PR-AUC (57.73% to 55.84%). Relative to the original v1, F1 remains far higher than 17.84% and false positives remain far below 314.
 
 XGBoost confusion matrix: `[[56665, 7], [22, 52]]`. It detected 52 of 74 frauds with seven false alerts.
 

@@ -73,7 +73,7 @@
             <article class="model-card accent-amber">
               <div class="model-heading"><span class="model-icon">IF</span><div><h3>Isolation Forest</h3><p>Semi-supervised novelty detector</p></div><span class="verdict caution">IMPROVED</span></div>
               <div id="if-metrics" class="metric-grid"></div>
-              <p class="model-summary">Learns a compact normal-behaviour baseline from six training-selected signals. Use it as a second opinion, not a fraud probability.</p>
+              <p class="model-summary">Learns a compact normal-behaviour baseline from four training-selected signals. Use it as a second opinion, not a fraud probability.</p>
             </article>
           </div>
         </section>
@@ -146,9 +146,9 @@
             <article class="panel explanation-card">
               <p class="card-label">ISOLATION FOREST</p><h3>Normal-behaviour novelty scoring</h3>
               <ol>
-                <li>Training-only Mutual Information selects <b id="if-features-text">six signals</b>.</li>
+                <li>Training-only Mutual Information selects <b id="if-features-text">four signals</b>.</li>
                 <li>Standardizes them and learns only from historically known-normal rows.</li>
-                <li>Uses 300 random isolation trees with 4,096 samples per tree.</li>
+                <li>Uses <b id="if-configuration-text">an efficiency-tuned isolation forest</b>.</li>
                 <li>Normalizes the raw ranking against training quantiles; it is not a probability.</li>
                 <li>Flags an anomaly when the score crosses <b id="if-threshold-text">—</b>.</li>
               </ol>
