@@ -1,22 +1,47 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, GitBranch, Search } from "lucide-react";
+import { AlertTriangle, ArrowRight, CheckCircle2, GitBranch, Search } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 import {
   HERO_DEMO_INVESTIGATION,
   HERO_INVESTIGATION_SUMMARY,
   SIMULATION_NOTICE,
 } from "@/lib/data/heroCase";
+import type { InvestigationResult } from "@/types/contracts";
 
 export function InvestigationsView() {
-  const [query, setQuery] = React.useState("");
+  const [query, setQuery] = useState("");
+  const [liveResult, setLiveResult] = useState<InvestigationResult>(HERO_DEMO_INVESTIGATION);
+  const [isLive, setIsLive] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    async function loadCase() {
+      try {
+        const res = await fetch("/api/v1/investigations/inv-hero-001", { cache: "no-store" });
+        if (res.ok) {
+          const data = (await res.json()) as InvestigationResult;
+          if (active) {
+            setLiveResult(data);
+            setIsLive(!data.simulated && (data.engine_mode === "xgboost" || (data.engine_mode as string) === "full"));
+          }
+        }
+      } catch {
+        // keep fallback
+      }
+    }
+    loadCase();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const cases = [
     {
       ...HERO_INVESTIGATION_SUMMARY,
-      result: HERO_DEMO_INVESTIGATION,
+      result: liveResult,
     },
   ].filter(
     (c) =>
@@ -30,7 +55,7 @@ export function InvestigationsView() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mirage-border pb-4">
         <div>
           <h1 className="flex items-center gap-2 text-lg font-semibold text-mirage-ivory">
-            <GitBranch className="h-5 w-5 text-mirage-warning" aria-hidden="true" />
+            <GitBranch className="h-5 w-5 text-mirage-accent" aria-hidden="true" />
             MIRAGE Investigations
           </h1>
           <p className="mt-1 text-xs text-mirage-muted">
@@ -40,16 +65,32 @@ export function InvestigationsView() {
           </p>
         </div>
 
-        <StatusBadge state="demo" label="Engine mode: demo" />
+        <StatusBadge
+          state={isLive ? "ready" : "demo"}
+          label={`Engine mode: ${isLive ? "full" : "demo"}`}
+        />
       </div>
 
-      <div
-        role="status"
-        className="flex items-center gap-2.5 rounded border border-mirage-warning/50 bg-mirage-warning/10 px-4 py-3 text-xs font-medium text-mirage-warning"
-      >
-        <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>{SIMULATION_NOTICE}</span>
-      </div>
+      {isLive ? (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded border border-emerald-500/60 bg-emerald-500/15 px-4 py-3 text-xs font-semibold text-emerald-400"
+        >
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>XGBoost Fraud Engine connected — Live model scoring active</span>
+          </div>
+          <span className="font-mono text-[11px]">engine_mode=full · model={liveResult.model_version}</span>
+        </div>
+      ) : (
+        <div
+          role="status"
+          className="flex items-center gap-2.5 rounded border border-mirage-warning/50 bg-mirage-warning/10 px-4 py-3 text-xs font-medium text-mirage-warning"
+        >
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{SIMULATION_NOTICE}</span>
+        </div>
+      )}
 
       <div className="relative max-w-md">
         <Search
@@ -85,15 +126,18 @@ export function InvestigationsView() {
                   <span className="rounded border border-mirage-border bg-mirage-bg px-2 py-0.5 text-[11px] text-mirage-muted">
                     {item.identity_ref}
                   </span>
-                  <StatusBadge state="demo" label="Demo result" />
+                  <StatusBadge
+                    state={isLive ? "ready" : "demo"}
+                    label={isLive ? "Live XGBoost" : "Demo result"}
+                  />
                 </div>
                 <h2 className="text-sm font-semibold text-mirage-ivory">
                   {item.display_name} — {item.title}
                 </h2>
                 <p className="text-xs text-mirage-muted">
                   Scope: {item.scope.join(" + ")} · Findings:{" "}
-                  {item.result.findings.length} · Heuristic priority index:{" "}
-                  {item.result.risk_index ?? "—"} · Human review:{" "}
+                  {item.result.findings.length} · Live priority index:{" "}
+                  {item.result.risk_index ?? "—"}% ({item.result.risk_band ?? "N/A"}) · Human review:{" "}
                   {item.result.human_review.status}
                 </p>
               </div>

@@ -156,7 +156,7 @@ def _build_investigation_result(
         "investigation_id": investigation_id,
         "identity_id": "id-tun-001",
         "document_ids": ["doc-bank-001", "doc-emp-002", "doc-policy-003"],
-        "engine_mode": "full" if is_live else "demo",
+        "engine_mode": "xgboost" if is_live else "demo",
         "simulated": not is_live,
         "simulation_notice": None if is_live else "Simulated investigation result — XGBoost service is not connected.",
         "adapter_version": "xgboost-live-v1.0" if is_live else "demo-adapter-0.2.0",
