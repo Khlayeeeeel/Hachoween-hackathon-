@@ -34,6 +34,10 @@ export function LoginInterface({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!password.trim()) {
+      setError("Please enter your security passphrase.");
+      return;
+    }
     setError(null);
     setLoading(true);
 
@@ -196,8 +200,8 @@ export function LoginInterface({
 
               <button
                 type="submit"
-                disabled={loading || isSuccess || !password}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-mirage-accent py-2.5 text-xs font-semibold text-white shadow-lg shadow-mirage-accent/20 transition-all hover:bg-mirage-accent/90 disabled:opacity-50"
+                disabled={loading || isSuccess}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-mirage-accent py-2.5 text-xs font-semibold text-white shadow-lg shadow-mirage-accent/20 transition-all hover:bg-mirage-accent/90 disabled:opacity-50 cursor-pointer"
               >
                 {isSuccess ? (
                   <>
