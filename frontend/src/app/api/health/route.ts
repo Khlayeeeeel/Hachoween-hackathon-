@@ -66,12 +66,65 @@ export async function GET() {
       return NextResponse.json(degraded, { status: 200 });
     }
 
-    const payload = (await res.json()) as HealthStatus;
-    const components = payload.components.filter(
+    const payload = (await res.json()) as Partial<HealthStatus> & {
+      models?: Record<string, boolean>;
+    };
+    const rawComponents = Array.isArray(payload.components)
+      ? payload.components
+      : [];
+    const components = rawComponents.filter(
       (c) => c.name !== "desktop_bridge"
     );
+
+    if (components.length === 0) {
+      const isOk = payload.status === "ok" || payload.status === "ready";
+      components.push({
+        name: "application_core",
+        status: isOk ? "ready" : "degraded",
+        mode: "local_fastapi",
+        detail: "FastAPI ML & OCR engine running on 127.0.0.1:8000.",
+        checked_at: checkedAt,
+      });
+
+      if (payload.models) {
+        if (payload.models.fraud) {
+          components.push({
+            name: "investigation_engine",
+            status: "ready",
+            mode: "xgboost",
+            detail: "XGBoost fraud model connected and ready.",
+            checked_at: checkedAt,
+          });
+        }
+        if (payload.models.insurance_dossier_ocr) {
+          components.push({
+            name: "document_intelligence",
+            status: "ready",
+            mode: "rapidocr_pymupdf",
+            detail: "RapidOCR + PyMuPDF document extraction engine ready.",
+            checked_at: checkedAt,
+          });
+        }
+      }
+    }
+
     components.push(bridgeHealth);
-    return NextResponse.json({ ...payload, components }, { status: 200 });
+    const overallReady =
+      (payload.status === "ok" || payload.status === "ready") &&
+      bridgeHealth.status === "ready";
+
+    return NextResponse.json(
+      {
+        status: overallReady ? "ready" : "degraded",
+        version: payload.version ?? "0.1.0",
+        environment:
+          process.env.NODE_ENV === "production" ? "production" : "development",
+        engine_mode: payload.engine_mode ?? "demo",
+        components,
+        timestamp: checkedAt,
+      },
+      { status: 200 }
+    );
   } catch {
     const unavailable: HealthStatus = {
       status: "unavailable",
