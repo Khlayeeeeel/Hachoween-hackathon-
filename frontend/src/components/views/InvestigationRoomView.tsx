@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   AlertTriangle,
   Calendar,
+  CheckCircle2,
   CheckSquare,
   FileText,
   GitBranch,
@@ -263,7 +264,24 @@ export function InvestigationRoomView({
             )}
           </div>
         </div>
-      ) : null}
+      ) : (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded border border-emerald-500/60 bg-emerald-500/15 px-4 py-3 text-xs font-semibold text-emerald-400"
+        >
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>XGBoost Fraud Engine connected — Live model scoring ({result.model_version})</span>
+          </div>
+          <div className="flex items-center gap-2 font-mono text-[11px]">
+            <span>engine_mode={result.engine_mode}</span>
+            <span>·</span>
+            <span>risk_score={result.risk_index}%</span>
+            <span>·</span>
+            <span>risk_band={result.risk_band}</span>
+          </div>
+        </div>
+      )}
 
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded border border-mirage-border bg-mirage-surface p-4">

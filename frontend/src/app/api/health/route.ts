@@ -77,7 +77,7 @@ export async function GET() {
     );
 
     if (components.length === 0) {
-      const isOk = payload.status === "ok" || payload.status === "ready";
+      const isOk = (payload.status as unknown as string) === "ok" || payload.status === "ready";
       components.push({
         name: "application_core",
         status: isOk ? "ready" : "degraded",
@@ -98,7 +98,7 @@ export async function GET() {
         }
         if (payload.models.insurance_dossier_ocr) {
           components.push({
-            name: "document_intelligence",
+            name: "document_processor",
             status: "ready",
             mode: "rapidocr_pymupdf",
             detail: "RapidOCR + PyMuPDF document extraction engine ready.",
@@ -110,7 +110,7 @@ export async function GET() {
 
     components.push(bridgeHealth);
     const overallReady =
-      (payload.status === "ok" || payload.status === "ready") &&
+      ((payload.status as unknown as string) === "ok" || payload.status === "ready") &&
       bridgeHealth.status === "ready";
 
     return NextResponse.json(
