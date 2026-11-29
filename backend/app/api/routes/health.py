@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from fastapi import APIRouter, Request
 
 router = APIRouter(tags=["health"])
@@ -10,7 +11,7 @@ def health(request: Request) -> dict[str, object]:
     fraud = getattr(request.app.state, "prediction_service", None) is not None
     ulb = getattr(request.app.state, "ulb_benchmark_service", None) is not None
     insurance = getattr(request.app.state, "insurance_dossier_service", None) is not None
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     return {
         "status": "ok" if anomaly and fraud else "degraded",
         "version": "0.1.0",

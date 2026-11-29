@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.routes import anomaly, assistant, benchmark, data, documents, health, insurance, knowledge, models, prediction
+from app.api.routes import anomaly, assistant, benchmark, data, documents, health, insurance, investigations, knowledge, models, prediction
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
 from app.services.anomaly_service import AnomalyService
@@ -85,6 +85,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         benchmark.router,
         insurance.router,
         documents.router,
+        investigations.router,
         assistant.router,
         knowledge.router,
     ):
