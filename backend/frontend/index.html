@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MIRAGE real-data fraud model evaluation console" />
+    <title>MIRAGE · Real-data model lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <div><strong>MIRAGE</strong><small>MODEL LAB</small></div>
+        </div>
+        <nav aria-label="Page navigation">
+          <a href="#overview" class="active">Overview</a>
+          <a href="#insurance">Insurance OCR</a>
+          <a href="#tester">Test transactions</a>
+          <a href="#mechanics">How it works</a>
+          <a href="#limitations">Limitations</a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="pulse"></span>
+          <div><strong id="system-status">Connecting</strong><small>ULB benchmark service</small></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">REAL-DATA EVALUATION CONSOLE</p>
+            <h1>Fraud model laboratory</h1>
+          </div>
+          <a class="ghost-button" href="/docs" target="_blank" rel="noreferrer">Open API docs ↗</a>
+        </header>
+
+        <section id="overview" class="hero panel">
+          <div class="hero-copy">
+            <span class="dataset-tag">ULB · 2013 · CHRONOLOGICAL HOLDOUT</span>
+            <h2>Test the models against transactions they never saw.</h2>
+            <p>
+              Every example below comes from the final 20% of the real anonymized dataset. The fraud label is withheld
+              from both models and revealed only after scoring.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#tester">Start testing</a>
+              <a class="text-button" href="#mechanics">Inspect the pipeline →</a>
+            </div>
+          </div>
+          <div class="dataset-card">
+            <p class="card-label">TEST PARTITION</p>
+            <strong id="test-rows">—</strong>
+            <span>future transactions</span>
+            <div class="mini-grid">
+              <div><small>Frauds</small><b id="test-frauds">—</b></div>
+              <div><small>Baseline</small><b id="baseline-accuracy">—</b></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="insurance" class="section-block panel insurance-panel" aria-labelledby="insurance-title">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">OCR + FRAUD MODELS</p><h2 id="insurance-title">Analyse an insurance dossier</h2></div>
+            <a class="ghost-button" href="/api/v1/insurance/demo-archive">Download the 4 demo dossiers</a>
+          </div>
+          <div class="upload-zone">
+            <div><strong>Upload one ZIP</strong><p>Each top-level folder is one claim. Supports scanned PDF, PNG/JPG, digital PDF, JSON, CSV and TXT.</p></div>
+            <label class="file-picker"><input id="insurance-file" type="file" accept=".zip,application/zip" /><span id="insurance-file-name">Choose ZIP</span></label>
+            <button id="insurance-analyse" class="primary-button" type="button">Run OCR and models</button>
+          </div>
+          <p class="model-warning">Research demonstration trained on synthetic insurance scenarios. Results require human review and must not automatically reject a claim.</p>
+          <div id="insurance-progress" class="insurance-progress hidden">Extracting documents, running OCR, and scoring claims…</div>
+          <div id="insurance-results" class="hidden">
+            <div id="insurance-summary" class="insurance-summary"></div>
+            <div id="insurance-dossiers" class="dossier-grid"></div>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="performance-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">HELD-OUT PERFORMANCE</p><h2 id="performance-title">What the numbers actually mean</h2></div>
+            <p>Accuracy is shown beside the always-normal baseline so rare fraud cannot hide behind a large percentage.</p>
+          </div>
+          <div class="model-grid">
+            <article class="model-card accent-blue">
+              <div class="model-heading"><span class="model-icon">XG</span><div><h3>XGBoost</h3><p>Supervised fraud classifier</p></div><span class="verdict good">PROMISING</span></div>
+              <div id="xgb-metrics" class="metric-grid"></div>
+              <p class="model-summary">Learns labeled fraud patterns with class weighting. Best operational performer in this benchmark.</p>
+            </article>
+            <article class="model-card accent-amber">
+              <div class="model-heading"><span class="model-icon">IF</span><div><h3>Isolation Forest</h3><p>Semi-supervised novelty detector</p></div><span class="verdict caution">IMPROVED</span></div>
+              <div id="if-metrics" class="metric-grid"></div>
+              <p class="model-summary">Learns a compact normal-behaviour baseline from four training-selected signals. Use it as a second opinion, not a fraud probability.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="tester" class="section-block panel tester-panel" aria-labelledby="tester-title">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">INTERACTIVE TEST</p><h2 id="tester-title">Untouched transaction explorer</h2></div>
+            <button id="random-test" class="primary-button" type="button">Run a random sample</button>
+          </div>
+          <div class="tester-toolbar">
+            <div class="segmented" role="group" aria-label="Filter samples by ground truth">
+              <button type="button" class="selected" data-filter="all">Mixed</button>
+              <button type="button" data-filter="fraud">Known fraud</button>
+              <button type="button" data-filter="normal">Known normal</button>
+            </div>
+            <p><span class="info-dot">i</span> The filter selects records; the label is never supplied to either model.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Test row</th><th>Elapsed day</th><th>Amount</th><th>Ground truth</th><th></th></tr></thead>
+              <tbody id="sample-rows"><tr><td colspan="5" class="empty">Loading test records…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="result-panel" class="section-block result-panel hidden" aria-live="polite">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">DECISION TRACE</p><h2>Transaction <span id="result-id">—</span></h2></div>
+            <div id="truth-badge" class="truth-badge">—</div>
+          </div>
+          <div class="input-strip">
+            <div><small>AMOUNT</small><strong id="result-amount">—</strong></div>
+            <div><small>ELAPSED DAY</small><strong id="result-day">—</strong></div>
+            <div><small>ANONYMIZED INPUTS</small><strong>V1–V28</strong></div>
+            <p>Ground truth was revealed after both scores were produced.</p>
+          </div>
+          <div class="decision-grid">
+            <article class="decision-card">
+              <div class="decision-top"><div><p class="card-label">XGBOOST FRAUD SCORE</p><strong id="xgb-score">—</strong></div><span id="xgb-outcome" class="outcome">—</span></div>
+              <div class="gauge"><div id="xgb-gauge" class="gauge-fill blue"></div><span id="xgb-threshold-marker" class="threshold-marker"></span></div>
+              <div class="decision-rule"><span>0</span><code id="xgb-comparison">—</code><span>1</span></div>
+              <p id="xgb-decision" class="decision-text">—</p>
+            </article>
+            <article class="decision-card">
+              <div class="decision-top"><div><p class="card-label">ISOLATION FOREST SCORE</p><strong id="if-score">—</strong></div><span id="if-outcome" class="outcome">—</span></div>
+              <div class="gauge"><div id="if-gauge" class="gauge-fill amber"></div><span id="if-threshold-marker" class="threshold-marker"></span></div>
+              <div class="decision-rule"><span>0</span><code id="if-comparison">—</code><span>1</span></div>
+              <p id="if-decision" class="decision-text">—</p>
+            </article>
+          </div>
+          <details class="feature-details">
+            <summary>Inspect all 32 transformed XGBoost inputs</summary>
+            <div id="feature-values" class="feature-values"></div>
+          </details>
+        </section>
+
+        <section id="mechanics" class="section-block" aria-labelledby="mechanics-title">
+          <div class="section-heading"><div><p class="eyebrow">MODEL MECHANICS</p><h2 id="mechanics-title">Exactly how a decision is produced</h2></div><p>The selected test row's ground truth never enters scoring. Historical train/validation labels configure both models before evaluation.</p></div>
+          <div class="pipeline" id="workflow"></div>
+          <div class="mechanics-grid">
+            <article class="panel explanation-card">
+              <p class="card-label">XGBOOST</p><h3>Labeled pattern recognition</h3>
+              <ol>
+                <li>Transforms time and amount alongside V1–V28.</li>
+                <li>Combines 300 boosted decision trees, depth selected on validation PR-AUC.</li>
+                <li>Outputs an uncalibrated score from 0 to 1.</li>
+                <li>Flags fraud only when the score crosses <b id="xgb-threshold-text">—</b>.</li>
+              </ol>
+            </article>
+            <article class="panel explanation-card">
+              <p class="card-label">ISOLATION FOREST</p><h3>Normal-behaviour novelty scoring</h3>
+              <ol>
+                <li>Training-only Mutual Information selects <b id="if-features-text">four signals</b>.</li>
+                <li>Standardizes them and learns only from historically known-normal rows.</li>
+                <li>Uses <b id="if-configuration-text">an efficiency-tuned isolation forest</b>.</li>
+                <li>Normalizes the raw ranking against training quantiles; it is not a probability.</li>
+                <li>Flags an anomaly when the score crosses <b id="if-threshold-text">—</b>.</li>
+              </ol>
+            </article>
+          </div>
+          <article class="panel importance-card">
+            <div><p class="card-label">GLOBAL XGBOOST IMPORTANCE</p><h3>Which anonymized inputs the full model used most</h3><p>This is model-wide split importance, not a causal or per-transaction explanation.</p></div>
+            <div id="feature-importance" class="importance-list"></div>
+          </article>
+        </section>
+
+        <section id="limitations" class="section-block panel limitations">
+          <div><p class="eyebrow">READ BEFORE DEPLOYMENT</p><h2>What this test does not prove</h2></div>
+          <ul id="limitations-list"></ul>
+        </section>
+
+        <footer><span>MIRAGE · Evidence before confidence</span><span>Real-data benchmark console</span></footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
+

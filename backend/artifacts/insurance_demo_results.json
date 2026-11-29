@@ -1,0 +1,277 @@
+{
+  "folder_verdict": "HIGH_RISK",
+  "dossier_count": 4,
+  "counts": {
+    "CLEAN": 1,
+    "SUSPICIOUS": 1,
+    "HIGH_RISK": 2,
+    "INVALID": 0
+  },
+  "dossiers": [
+    {
+      "dossier": "01_clean_claim",
+      "status": "SCORED",
+      "verdict": "CLEAN",
+      "claim": {
+        "transaction_id": "CLM-DEMO-0001",
+        "sector": "insurance",
+        "transaction_type": "insurance_claim",
+        "amount": 1200.0,
+        "currency": "TND",
+        "account_age_days": 2400,
+        "customer_age_days": 3100,
+        "previous_transaction_count": 42,
+        "average_transaction_amount": 1300.0,
+        "transaction_frequency_24h": 1,
+        "transaction_velocity_1h": 0,
+        "recipient_is_new": false,
+        "is_weekend": false,
+        "hour_of_day": 11,
+        "claim_amount": 1200.0,
+        "claim_history_count": 1
+      },
+      "xgboost": {
+        "transaction_id": "CLM-DEMO-0001",
+        "predicted_class": 0,
+        "fraud_probability": 4.1764396883081645e-05,
+        "risk_level": "LOW",
+        "model": "xgboost",
+        "model_version": "1.0.0"
+      },
+      "isolation_forest": {
+        "transaction_id": "CLM-DEMO-0001",
+        "anomaly_score": 0.6421885968156665,
+        "is_anomalous": false,
+        "model": "isolation_forest",
+        "model_version": "1.0.0",
+        "sector": "insurance",
+        "amount": 1200.0
+      },
+      "risk_indicators": [
+        "No configured high-risk indicators crossed their thresholds"
+      ],
+      "documents": [
+        {
+          "name": "claim_form.png",
+          "method": "rapidocr",
+          "characters": 377,
+          "ocr_confidence": 0.9943306896551726
+        },
+        {
+          "name": "context.json",
+          "method": "json",
+          "characters": 95,
+          "ocr_confidence": null
+        },
+        {
+          "name": "supporting_note.pdf",
+          "method": "pdf_text",
+          "characters": 288,
+          "ocr_confidence": null
+        }
+      ],
+      "disclaimer": "Research score trained on synthetic insurance scenarios; not an automatic claim-rejection decision."
+    },
+    {
+      "dossier": "02_high_amount_claim",
+      "status": "SCORED",
+      "verdict": "HIGH_RISK",
+      "claim": {
+        "transaction_id": "CLM-DEMO-0002",
+        "sector": "insurance",
+        "transaction_type": "insurance_claim",
+        "amount": 28000.0,
+        "currency": "TND",
+        "account_age_days": 900,
+        "customer_age_days": 1400,
+        "previous_transaction_count": 17,
+        "average_transaction_amount": 1250.0,
+        "transaction_frequency_24h": 1,
+        "transaction_velocity_1h": 0,
+        "recipient_is_new": false,
+        "is_weekend": false,
+        "hour_of_day": 10,
+        "claim_amount": 28000.0,
+        "claim_history_count": 1
+      },
+      "xgboost": {
+        "transaction_id": "CLM-DEMO-0002",
+        "predicted_class": 1,
+        "fraud_probability": 0.9981892704963684,
+        "risk_level": "CRITICAL",
+        "model": "xgboost",
+        "model_version": "1.0.0"
+      },
+      "isolation_forest": {
+        "transaction_id": "CLM-DEMO-0002",
+        "anomaly_score": 1.0,
+        "is_anomalous": true,
+        "model": "isolation_forest",
+        "model_version": "1.0.0",
+        "sector": "insurance",
+        "amount": 28000.0
+      },
+      "risk_indicators": [
+        "Claim amount is 21.4x away from the historical average",
+        "XGBoost crossed its learned fraud threshold",
+        "Isolation Forest found behaviour outside the normal baseline"
+      ],
+      "documents": [
+        {
+          "name": "claim_scan.pdf",
+          "method": "pdf_text_and_ocr",
+          "characters": 377,
+          "ocr_confidence": 0.9966782758620693
+        },
+        {
+          "name": "context.json",
+          "method": "json",
+          "characters": 93,
+          "ocr_confidence": null
+        },
+        {
+          "name": "supporting_note.pdf",
+          "method": "pdf_text",
+          "characters": 286,
+          "ocr_confidence": null
+        }
+      ],
+      "disclaimer": "Research score trained on synthetic insurance scenarios; not an automatic claim-rejection decision."
+    },
+    {
+      "dossier": "03_repeated_claims",
+      "status": "SCORED",
+      "verdict": "SUSPICIOUS",
+      "claim": {
+        "transaction_id": "CLM-DEMO-0003",
+        "sector": "insurance",
+        "transaction_type": "insurance_claim",
+        "amount": 9500.0,
+        "currency": "TND",
+        "account_age_days": 1200,
+        "customer_age_days": 1700,
+        "previous_transaction_count": 58,
+        "average_transaction_amount": 1100.0,
+        "transaction_frequency_24h": 8,
+        "transaction_velocity_1h": 4,
+        "recipient_is_new": false,
+        "is_weekend": true,
+        "hour_of_day": 2,
+        "claim_amount": 9500.0,
+        "claim_history_count": 9
+      },
+      "xgboost": {
+        "transaction_id": "CLM-DEMO-0003",
+        "predicted_class": 0,
+        "fraud_probability": 0.027205225080251694,
+        "risk_level": "LOW",
+        "model": "xgboost",
+        "model_version": "1.0.0"
+      },
+      "isolation_forest": {
+        "transaction_id": "CLM-DEMO-0003",
+        "anomaly_score": 1.0,
+        "is_anomalous": true,
+        "model": "isolation_forest",
+        "model_version": "1.0.0",
+        "sector": "insurance",
+        "amount": 9500.0
+      },
+      "risk_indicators": [
+        "Claim amount is 7.6x away from the historical average",
+        "High previous-claim count",
+        "Unusually high 24-hour claim frequency",
+        "Multiple events within one hour",
+        "Isolation Forest found behaviour outside the normal baseline"
+      ],
+      "documents": [
+        {
+          "name": "claim_form.png",
+          "method": "rapidocr",
+          "characters": 377,
+          "ocr_confidence": 0.9947410344827586
+        },
+        {
+          "name": "context.json",
+          "method": "json",
+          "characters": 98,
+          "ocr_confidence": null
+        },
+        {
+          "name": "supporting_note.pdf",
+          "method": "pdf_text",
+          "characters": 291,
+          "ocr_confidence": null
+        }
+      ],
+      "disclaimer": "Research score trained on synthetic insurance scenarios; not an automatic claim-rejection decision."
+    },
+    {
+      "dossier": "04_new_provider_claim",
+      "status": "SCORED",
+      "verdict": "HIGH_RISK",
+      "claim": {
+        "transaction_id": "CLM-DEMO-0004",
+        "sector": "insurance",
+        "transaction_type": "insurance_claim",
+        "amount": 16000.0,
+        "currency": "TND",
+        "account_age_days": 420,
+        "customer_age_days": 650,
+        "previous_transaction_count": 11,
+        "average_transaction_amount": 1200.0,
+        "transaction_frequency_24h": 4,
+        "transaction_velocity_1h": 2,
+        "recipient_is_new": true,
+        "is_weekend": true,
+        "hour_of_day": 23,
+        "claim_amount": 16000.0,
+        "claim_history_count": 3
+      },
+      "xgboost": {
+        "transaction_id": "CLM-DEMO-0004",
+        "predicted_class": 1,
+        "fraud_probability": 0.9997323155403137,
+        "risk_level": "CRITICAL",
+        "model": "xgboost",
+        "model_version": "1.0.0"
+      },
+      "isolation_forest": {
+        "transaction_id": "CLM-DEMO-0004",
+        "anomaly_score": 1.0,
+        "is_anomalous": true,
+        "model": "isolation_forest",
+        "model_version": "1.0.0",
+        "sector": "insurance",
+        "amount": 16000.0
+      },
+      "risk_indicators": [
+        "Claim amount is 12.3x away from the historical average",
+        "New provider or recipient",
+        "XGBoost crossed its learned fraud threshold",
+        "Isolation Forest found behaviour outside the normal baseline"
+      ],
+      "documents": [
+        {
+          "name": "claim_scan.pdf",
+          "method": "pdf_text_and_ocr",
+          "characters": 378,
+          "ocr_confidence": 0.9978927586206898
+        },
+        {
+          "name": "context.json",
+          "method": "json",
+          "characters": 102,
+          "ocr_confidence": null
+        },
+        {
+          "name": "supporting_note.pdf",
+          "method": "pdf_text",
+          "characters": 295,
+          "ocr_confidence": null
+        }
+      ],
+      "disclaimer": "Research score trained on synthetic insurance scenarios; not an automatic claim-rejection decision."
+    }
+  ]
+}

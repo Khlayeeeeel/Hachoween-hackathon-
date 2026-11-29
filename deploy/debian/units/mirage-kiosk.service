@@ -1,0 +1,18 @@
+[Unit]
+Description=MIRAGE Optional Chromium Kiosk Launcher (Disabled by Default)
+After=graphical.target mirage-ui.service
+Requires=mirage-ui.service
+
+[Service]
+Type=simple
+User=mirage
+Group=mirage
+Environment=DISPLAY=:0
+ExecStart=/opt/mirage/deploy/debian/kiosk/launch-kiosk.sh
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical.target

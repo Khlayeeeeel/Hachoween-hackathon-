@@ -1,0 +1,23 @@
+[Unit]
+Description=MIRAGE Optional Local Model Runtime (Template)
+After=network.target
+
+[Service]
+Type=simple
+User=mirage
+Group=mirage
+EnvironmentFile=/etc/mirage/mirage.env
+# Configure local llama-server or ollama serve bound to 127.0.0.1 before enabling
+ExecStart=/usr/bin/env echo "Configure LOCAL_MODEL runtime command before enabling mirage-model.service"
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+MemoryHigh=4G
+MemoryMax=6G
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

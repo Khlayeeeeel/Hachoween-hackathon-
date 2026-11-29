@@ -1,0 +1,26 @@
+[Unit]
+Description=MIRAGE Restricted Desktop Bridge & Sandboxed PTY
+After=network.target
+
+[Service]
+Type=simple
+User=mirage
+Group=mirage
+WorkingDirectory=/opt/mirage/desktop-bridge
+EnvironmentFile=/etc/mirage/mirage.env
+ExecStart=/usr/bin/node /opt/mirage/desktop-bridge/dist/server.js
+Restart=on-failure
+RestartSec=3
+StartLimitBurst=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/mirage/Workspace
+MemoryHigh=512M
+MemoryMax=768M
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,645 @@
+{
+  "selection_policy": "beat_v2_mean_pr_auc_and_f1_then_maximize_harmonic_quality_with_efficiency_tiebreaks",
+  "test_partition_used": false,
+  "seeds": [
+    17,
+    29,
+    42,
+    71,
+    101
+  ],
+  "configurations": {
+    "feature4_2048_100": {
+      "feature_count": 4,
+      "max_samples": 2048,
+      "estimators": 100
+    },
+    "feature4_2048_150": {
+      "feature_count": 4,
+      "max_samples": 2048,
+      "estimators": 150
+    },
+    "feature4_2048_200": {
+      "feature_count": 4,
+      "max_samples": 2048,
+      "estimators": 200
+    },
+    "feature4_2048_300": {
+      "feature_count": 4,
+      "max_samples": 2048,
+      "estimators": 300
+    },
+    "v2_baseline": {
+      "feature_count": 6,
+      "max_samples": 4096,
+      "estimators": 300
+    }
+  },
+  "selected": {
+    "name": "feature4_2048_150",
+    "feature_count": 4,
+    "max_samples": 2048,
+    "estimators": 150,
+    "mean_pr_auc": 0.581665547954118,
+    "std_pr_auc": 0.04717317239638437,
+    "mean_f1": 0.6111192022395506,
+    "std_f1": 0.026838662228017333,
+    "mean_fit_seconds": 0.883122559999174,
+    "mean_score_ms_per_10k": 63.46041413332375,
+    "mean_model_megabytes": 4.344511413574219
+  },
+  "summary": {
+    "feature4_2048_100": {
+      "mean_pr_auc": 0.5519778785024423,
+      "std_pr_auc": 0.1052302016551085,
+      "mean_f1": 0.5934127870469831,
+      "std_f1": 0.07167856867801098,
+      "mean_fit_seconds": 0.6027789999978268,
+      "mean_score_ms_per_10k": 42.98690281122665,
+      "mean_model_megabytes": 2.9249700546264648
+    },
+    "feature4_2048_150": {
+      "mean_pr_auc": 0.581665547954118,
+      "std_pr_auc": 0.04717317239638437,
+      "mean_f1": 0.6111192022395506,
+      "std_f1": 0.026838662228017333,
+      "mean_fit_seconds": 0.883122559999174,
+      "mean_score_ms_per_10k": 63.46041413332375,
+      "mean_model_megabytes": 4.344511413574219
+    },
+    "feature4_2048_200": {
+      "mean_pr_auc": 0.5816937808610383,
+      "std_pr_auc": 0.037562050141893795,
+      "mean_f1": 0.6080638516215984,
+      "std_f1": 0.02902346053323852,
+      "mean_fit_seconds": 1.1704768199982936,
+      "mean_score_ms_per_10k": 84.29277293125662,
+      "mean_model_megabytes": 5.765814018249512
+    },
+    "feature4_2048_300": {
+      "mean_pr_auc": 0.5748610974460695,
+      "std_pr_auc": 0.03283915246930604,
+      "mean_f1": 0.599196656306318,
+      "std_f1": 0.03392668392577667,
+      "mean_fit_seconds": 1.7763977399998112,
+      "mean_score_ms_per_10k": 126.7621499693659,
+      "mean_model_megabytes": 8.636122703552246
+    },
+    "v2_baseline": {
+      "mean_pr_auc": 0.5593180032401441,
+      "std_pr_auc": 0.017356974163418155,
+      "mean_f1": 0.5655248712242973,
+      "std_f1": 0.01144285520627928,
+      "mean_fit_seconds": 1.8022731599994586,
+      "mean_score_ms_per_10k": 136.7257449995594,
+      "mean_model_megabytes": 13.142455291748046
+    }
+  },
+  "results": {
+    "feature4_2048_100": [
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 100,
+        "validation_pr_auc": 0.6046726448599758,
+        "validation_f1": 0.6440677966101694,
+        "validation_precision": 0.6229508196721312,
+        "validation_recall": 0.6666666666666666,
+        "validation_threshold": 0.7394632022779326,
+        "quality_harmonic_mean": 0.6237488033732734,
+        "fit_seconds": 0.607394699996803,
+        "score_seconds": 0.24359380000532838,
+        "score_ms_per_10k": 42.92779980708933,
+        "model_megabytes": 3.037586212158203
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 100,
+        "validation_pr_auc": 0.3515895292765906,
+        "validation_f1": 0.46874999999999994,
+        "validation_precision": 0.4225352112676056,
+        "validation_recall": 0.5263157894736842,
+        "validation_threshold": 0.7387835696048325,
+        "quality_harmonic_mean": 0.4018033654765753,
+        "fit_seconds": 0.5956041999961599,
+        "score_seconds": 0.23365069999999832,
+        "score_ms_per_10k": 41.17555731782507,
+        "model_megabytes": 2.766444206237793
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 100,
+        "validation_pr_auc": 0.6220855160348314,
+        "validation_f1": 0.6428571428571428,
+        "validation_precision": 0.6545454545454545,
+        "validation_recall": 0.631578947368421,
+        "validation_threshold": 0.7480624458808454,
+        "quality_harmonic_mean": 0.6323007839758772,
+        "fit_seconds": 0.598692999999912,
+        "score_seconds": 0.2504077999983565,
+        "score_ms_per_10k": 44.1286104499703,
+        "model_megabytes": 3.145392417907715
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 100,
+        "validation_pr_auc": 0.5432846558199194,
+        "validation_f1": 0.5565217391304348,
+        "validation_precision": 0.5517241379310345,
+        "validation_recall": 0.5614035087719298,
+        "validation_threshold": 0.7437439610988716,
+        "quality_harmonic_mean": 0.5498235378299094,
+        "fit_seconds": 0.6311926999987918,
+        "score_seconds": 0.26034810000419384,
+        "score_ms_per_10k": 45.88035950377898,
+        "model_megabytes": 2.829228401184082
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 100,
+        "validation_pr_auc": 0.6382570465208943,
+        "validation_f1": 0.6548672566371682,
+        "validation_precision": 0.6607142857142857,
+        "validation_recall": 0.6491228070175439,
+        "validation_threshold": 0.7474081152988804,
+        "quality_harmonic_mean": 0.6464554723218892,
+        "fit_seconds": 0.5810103999974672,
+        "score_seconds": 0.23164550000365125,
+        "score_ms_per_10k": 40.8221869774696,
+        "model_megabytes": 2.8461990356445312
+      }
+    ],
+    "feature4_2048_150": [
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 150,
+        "validation_pr_auc": 0.6204802626174799,
+        "validation_f1": 0.628099173553719,
+        "validation_precision": 0.59375,
+        "validation_recall": 0.6666666666666666,
+        "validation_threshold": 0.7413095651672795,
+        "quality_harmonic_mean": 0.6242664725466402,
+        "fit_seconds": 0.8561574999985169,
+        "score_seconds": 0.3477541000029305,
+        "score_ms_per_10k": 61.28365494808891,
+        "model_megabytes": 4.3502302169799805
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 150,
+        "validation_pr_auc": 0.4940346617853539,
+        "validation_f1": 0.5645161290322579,
+        "validation_precision": 0.5223880597014925,
+        "validation_recall": 0.6140350877192983,
+        "validation_threshold": 0.7381309214233229,
+        "quality_harmonic_mean": 0.5269289623097198,
+        "fit_seconds": 0.8689745999945444,
+        "score_seconds": 0.35767070000292733,
+        "score_ms_per_10k": 63.031227421434025,
+        "model_megabytes": 4.150921821594238
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 150,
+        "validation_pr_auc": 0.5977427846296077,
+        "validation_f1": 0.6181818181818182,
+        "validation_precision": 0.6415094339622641,
+        "validation_recall": 0.5964912280701754,
+        "validation_threshold": 0.7473616652868328,
+        "quality_harmonic_mean": 0.6077905168676,
+        "fit_seconds": 0.9205376000027172,
+        "score_seconds": 0.36739339999621734,
+        "score_ms_per_10k": 64.7446294821072,
+        "model_megabytes": 4.607451438903809
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 150,
+        "validation_pr_auc": 0.5740935219052615,
+        "validation_f1": 0.6019417475728156,
+        "validation_precision": 0.6739130434782609,
+        "validation_recall": 0.543859649122807,
+        "validation_threshold": 0.751800342541426,
+        "quality_harmonic_mean": 0.5876879151749411,
+        "fit_seconds": 0.840303999997559,
+        "score_seconds": 0.3668870999972569,
+        "score_ms_per_10k": 64.65540576213886,
+        "model_megabytes": 4.291269302368164
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 150,
+        "validation_pr_auc": 0.6219765088328868,
+        "validation_f1": 0.6428571428571428,
+        "validation_precision": 0.6545454545454545,
+        "validation_recall": 0.631578947368421,
+        "validation_threshold": 0.7465833758051554,
+        "quality_harmonic_mean": 0.632244470817667,
+        "fit_seconds": 0.9296391000025324,
+        "score_seconds": 0.3608252999983961,
+        "score_ms_per_10k": 63.58715305284977,
+        "model_megabytes": 4.322684288024902
+      }
+    ],
+    "feature4_2048_200": [
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 200,
+        "validation_pr_auc": 0.6125933194788064,
+        "validation_f1": 0.6238532110091742,
+        "validation_precision": 0.6538461538461539,
+        "validation_recall": 0.5964912280701754,
+        "validation_threshold": 0.7506405764915394,
+        "quality_harmonic_mean": 0.6181719952722813,
+        "fit_seconds": 1.1647536999953445,
+        "score_seconds": 0.4839893999960623,
+        "score_ms_per_10k": 85.29199048304913,
+        "model_megabytes": 5.787611961364746
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 200,
+        "validation_pr_auc": 0.5134492293507826,
+        "validation_f1": 0.5547445255474452,
+        "validation_precision": 0.475,
+        "validation_recall": 0.6666666666666666,
+        "validation_threshold": 0.7329089506409141,
+        "quality_harmonic_mean": 0.5332986601406198,
+        "fit_seconds": 1.2035396999999648,
+        "score_seconds": 0.4735362999999779,
+        "score_ms_per_10k": 83.44987223543536,
+        "model_megabytes": 5.543152809143066
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 200,
+        "validation_pr_auc": 0.5999436802331081,
+        "validation_f1": 0.6218487394957983,
+        "validation_precision": 0.5967741935483871,
+        "validation_recall": 0.6491228070175439,
+        "validation_threshold": 0.7405185646581905,
+        "quality_harmonic_mean": 0.6106998460576584,
+        "fit_seconds": 1.1392519000000902,
+        "score_seconds": 0.4862734999987879,
+        "score_ms_per_10k": 85.69451052934846,
+        "model_megabytes": 6.059789657592773
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 200,
+        "validation_pr_auc": 0.5697115065790128,
+        "validation_f1": 0.6019417475728156,
+        "validation_precision": 0.6739130434782609,
+        "validation_recall": 0.543859649122807,
+        "validation_threshold": 0.7520558161519408,
+        "quality_harmonic_mean": 0.5853833267945222,
+        "fit_seconds": 1.1698864999998477,
+        "score_seconds": 0.48345120000158204,
+        "score_ms_per_10k": 85.19714512319712,
+        "model_megabytes": 5.672072410583496
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 200,
+        "validation_pr_auc": 0.612771168663482,
+        "validation_f1": 0.6379310344827587,
+        "validation_precision": 0.6271186440677966,
+        "validation_recall": 0.6491228070175439,
+        "validation_threshold": 0.7425434989375648,
+        "quality_harmonic_mean": 0.6250980361965457,
+        "fit_seconds": 1.174952299996221,
+        "score_seconds": 0.46434629999566823,
+        "score_ms_per_10k": 81.83034628525301,
+        "model_megabytes": 5.766443252563477
+      }
+    ],
+    "feature4_2048_300": [
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 300,
+        "validation_pr_auc": 0.6057557549173913,
+        "validation_f1": 0.6206896551724138,
+        "validation_precision": 0.6101694915254238,
+        "validation_recall": 0.631578947368421,
+        "validation_threshold": 0.7451005712016748,
+        "quality_harmonic_mean": 0.6131317831926162,
+        "fit_seconds": 1.7546156999960658,
+        "score_seconds": 0.7047520000051009,
+        "score_ms_per_10k": 124.19631685700958,
+        "model_megabytes": 8.609643936157227
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 300,
+        "validation_pr_auc": 0.5286073555313399,
+        "validation_f1": 0.5486725663716814,
+        "validation_precision": 0.5535714285714286,
+        "validation_recall": 0.543859649122807,
+        "validation_threshold": 0.7432166500118246,
+        "quality_harmonic_mean": 0.5384530955519605,
+        "fit_seconds": 1.7444943999944371,
+        "score_seconds": 0.7450164999972912,
+        "score_ms_per_10k": 131.29200810596376,
+        "model_megabytes": 8.347725868225098
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 300,
+        "validation_pr_auc": 0.5823688883531738,
+        "validation_f1": 0.5925925925925926,
+        "validation_precision": 0.5128205128205128,
+        "validation_recall": 0.7017543859649122,
+        "validation_threshold": 0.7302298747383585,
+        "quality_harmonic_mean": 0.5874362606622382,
+        "fit_seconds": 1.9004163999998127,
+        "score_seconds": 0.7416346999962116,
+        "score_ms_per_10k": 130.6960437036235,
+        "model_megabytes": 8.78947639465332
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 300,
+        "validation_pr_auc": 0.545537888266042,
+        "validation_f1": 0.5849056603773586,
+        "validation_precision": 0.6326530612244898,
+        "validation_recall": 0.543859649122807,
+        "validation_threshold": 0.7473007350309305,
+        "quality_harmonic_mean": 0.5645362816746466,
+        "fit_seconds": 1.7059656000055838,
+        "score_seconds": 0.7058639000024414,
+        "score_ms_per_10k": 124.39226363599285,
+        "model_megabytes": 8.633600234985352
+      },
+      {
+        "feature_count": 4,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10"
+        ],
+        "max_samples": 2048,
+        "estimators": 300,
+        "validation_pr_auc": 0.6120356001624002,
+        "validation_f1": 0.6491228070175439,
+        "validation_precision": 0.6491228070175439,
+        "validation_recall": 0.6491228070175439,
+        "validation_threshold": 0.7474742122353368,
+        "quality_harmonic_mean": 0.6300338871156554,
+        "fit_seconds": 1.7764966000031563,
+        "score_seconds": 0.6992920000047889,
+        "score_ms_per_10k": 123.23411754423982,
+        "model_megabytes": 8.800167083740234
+      }
+    ],
+    "v2_baseline": [
+      {
+        "feature_count": 6,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10",
+          "V11",
+          "V16"
+        ],
+        "max_samples": 4096,
+        "estimators": 300,
+        "validation_pr_auc": 0.5548673507240707,
+        "validation_f1": 0.5648854961832062,
+        "validation_precision": 0.5,
+        "validation_recall": 0.6491228070175439,
+        "validation_threshold": 0.714399573149131,
+        "quality_harmonic_mean": 0.5598316085470644,
+        "fit_seconds": 1.7784251999983098,
+        "score_seconds": 0.784841000000597,
+        "score_ms_per_10k": 138.3101594855224,
+        "model_megabytes": 13.446486473083496
+      },
+      {
+        "feature_count": 6,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10",
+          "V11",
+          "V16"
+        ],
+        "max_samples": 4096,
+        "estimators": 300,
+        "validation_pr_auc": 0.5443325900718996,
+        "validation_f1": 0.5636363636363636,
+        "validation_precision": 0.5849056603773585,
+        "validation_recall": 0.543859649122807,
+        "validation_threshold": 0.7253814260692006,
+        "quality_harmonic_mean": 0.5538163152497018,
+        "fit_seconds": 1.741872600003262,
+        "score_seconds": 0.7661521000045468,
+        "score_ms_per_10k": 135.01667107314245,
+        "model_megabytes": 13.127542495727539
+      },
+      {
+        "feature_count": 6,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10",
+          "V11",
+          "V16"
+        ],
+        "max_samples": 4096,
+        "estimators": 300,
+        "validation_pr_auc": 0.5671730538336455,
+        "validation_f1": 0.5555555555555556,
+        "validation_precision": 0.45977011494252873,
+        "validation_recall": 0.7017543859649122,
+        "validation_threshold": 0.6998371766014851,
+        "quality_harmonic_mean": 0.5613041983318016,
+        "fit_seconds": 1.7388217999978224,
+        "score_seconds": 0.780773999998928,
+        "score_ms_per_10k": 137.59344435614204,
+        "model_megabytes": 13.091062545776367
+      },
+      {
+        "feature_count": 6,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10",
+          "V11",
+          "V16"
+        ],
+        "max_samples": 4096,
+        "estimators": 300,
+        "validation_pr_auc": 0.5889117675985672,
+        "validation_f1": 0.5871559633027522,
+        "validation_precision": 0.6153846153846154,
+        "validation_recall": 0.5614035087719298,
+        "validation_threshold": 0.7318753697703883,
+        "quality_harmonic_mean": 0.588032554791144,
+        "fit_seconds": 1.9883599000022514,
+        "score_seconds": 0.766615799999272,
+        "score_ms_per_10k": 135.0983875230015,
+        "model_megabytes": 12.883753776550293
+      },
+      {
+        "feature_count": 6,
+        "features": [
+          "V17",
+          "V14",
+          "V12",
+          "V10",
+          "V11",
+          "V16"
+        ],
+        "max_samples": 4096,
+        "estimators": 300,
+        "validation_pr_auc": 0.5413052539725376,
+        "validation_f1": 0.556390977443609,
+        "validation_precision": 0.4868421052631579,
+        "validation_recall": 0.6491228070175439,
+        "validation_threshold": 0.7142932439677753,
+        "quality_harmonic_mean": 0.5487444535809144,
+        "fit_seconds": 1.7638862999956473,
+        "score_seconds": 0.780868299996655,
+        "score_ms_per_10k": 137.61006255998853,
+        "model_megabytes": 13.163431167602539
+      }
+    ]
+  }
+}

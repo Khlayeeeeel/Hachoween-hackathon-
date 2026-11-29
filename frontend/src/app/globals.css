@@ -1,0 +1,364 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --mirage-ground: #080b10;
+  --mirage-ink: #05070a;
+  --mirage-surface: #101620;
+  --mirage-elevated: #161e2a;
+  --mirage-border: #293545;
+  --mirage-border-strong: #3c4d60;
+  --mirage-text: #f3f0e9;
+  --mirage-muted: #a8b3c2;
+  --mirage-subtle: #718094;
+  --mirage-signal: #65bdb1;
+  --mirage-signal-strong: #216d67;
+  --mirage-warning: #e4b25c;
+  --mirage-critical: #e66d68;
+  --mirage-valid: #58b88a;
+  --mirage-rail-height: 58px;
+  --mirage-radius-sm: 5px;
+  --mirage-radius-md: 8px;
+  --mirage-radius-lg: 12px;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--mirage-ground);
+  color: var(--mirage-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mirage-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--mirage-border-strong);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--mirage-subtle);
+  background-clip: padding-box;
+}
+
+::selection {
+  background: rgba(101, 189, 177, 0.28);
+  color: var(--mirage-text);
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mirage-signal);
+  outline-offset: 2px;
+}
+
+.mirage-os-shell {
+  isolation: isolate;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--mirage-ground);
+}
+
+.mirage-evidence-plane {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--mirage-ground);
+  background-image:
+    linear-gradient(rgba(101, 189, 177, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 189, 177, 0.032) 1px, transparent 1px),
+    radial-gradient(circle at 64% 38%, rgba(33, 109, 103, 0.12), transparent 32%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+.mirage-evidence-plane::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(101, 189, 177, 0.32) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 83% 18%, rgba(228, 178, 92, 0.2) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 77%, rgba(101, 189, 177, 0.22) 0 1px, transparent 1.5px);
+  background-size: 240px 210px, 310px 280px, 270px 230px;
+}
+
+.mirage-evidence-plane::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 11, 16, 0.18), transparent 24%, transparent 76%, rgba(8, 11, 16, 0.2));
+}
+
+.mirage-context-label {
+  color: var(--mirage-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mirage-app-icon {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--mirage-radius-md);
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mirage-app-icon::before {
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  content: "";
+  border: 1px solid rgba(101, 189, 177, 0.12);
+  border-radius: 6px;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.mirage-app-icon:hover,
+.mirage-app-icon:focus-visible {
+  border-color: rgba(101, 189, 177, 0.32);
+  background: rgba(16, 22, 32, 0.7);
+  transform: translateY(-1px);
+}
+
+.mirage-app-icon:hover::before,
+.mirage-app-icon:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mirage-window-frame {
+  border: 1px solid var(--mirage-border);
+  border-radius: var(--mirage-radius-lg);
+  background: rgba(16, 22, 32, 0.985);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.34);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
+}
+
+.mirage-window-frame[data-active="false"] {
+  filter: saturate(0.72) brightness(0.86);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+}
+
+.mirage-window-frame[data-active="true"] {
+  border-color: rgba(101, 189, 177, 0.68);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.mirage-window-titlebar {
+  background: linear-gradient(180deg, rgba(22, 30, 42, 0.98), rgba(16, 22, 32, 0.98));
+}
+
+.mirage-window-frame[data-active="true"] .mirage-window-titlebar::after {
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 12px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--mirage-signal), transparent);
+  opacity: 0.75;
+}
+
+.mirage-scroll-shell {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.mirage-scroll-shell [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.mirage-system-rail {
+  min-height: var(--mirage-rail-height);
+  border: 1px solid rgba(60, 77, 96, 0.82);
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+  background: rgba(10, 14, 20, 0.94);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(14px);
+}
+
+.mirage-rail-app {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--mirage-muted);
+  transition:
+    color 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mirage-rail-app:hover,
+.mirage-rail-app:focus-visible {
+  border-color: var(--mirage-border);
+  background: var(--mirage-elevated);
+  color: var(--mirage-text);
+  transform: translateY(-2px);
+}
+
+.mirage-rail-app[data-active="true"] {
+  border-color: rgba(101, 189, 177, 0.44);
+  background: rgba(33, 109, 103, 0.24);
+  color: var(--mirage-signal);
+}
+
+.mirage-rail-app[data-running="true"]::after {
+  position: absolute;
+  right: 8px;
+  bottom: 3px;
+  left: 8px;
+  height: 2px;
+  content: "";
+  border-radius: 999px;
+  background: var(--mirage-signal);
+  opacity: 0.68;
+}
+
+.mirage-overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 9800;
+  background: rgba(5, 7, 10, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.mirage-floating-panel {
+  border: 1px solid var(--mirage-border-strong);
+  border-radius: var(--mirage-radius-lg);
+  background: rgba(16, 22, 32, 0.985);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+}
+
+.mirage-command-input {
+  border: 1px solid var(--mirage-border-strong);
+  border-radius: 8px;
+  background: var(--mirage-ground);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.mirage-command-input:focus {
+  border-color: var(--mirage-signal);
+  box-shadow: 0 0 0 3px rgba(101, 189, 177, 0.12);
+  outline: none;
+}
+
+.mirage-control {
+  border: 1px solid var(--mirage-border);
+  border-radius: 6px;
+  background: var(--mirage-ground);
+  color: var(--mirage-muted);
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.mirage-control:hover,
+.mirage-control:focus-visible {
+  border-color: rgba(101, 189, 177, 0.64);
+  background: var(--mirage-elevated);
+  color: var(--mirage-text);
+}
+
+.mirage-kbd {
+  min-width: 22px;
+  border: 1px solid var(--mirage-border-strong);
+  border-bottom-color: rgba(101, 189, 177, 0.52);
+  border-radius: 4px;
+  background: var(--mirage-ground);
+  padding: 2px 5px;
+  color: var(--mirage-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --mirage-rail-height: 54px;
+  }
+
+  .mirage-window-frame {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mirage-system-rail {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .mirage-app-icon:hover,
+  .mirage-app-icon:focus-visible,
+  .mirage-rail-app:hover,
+  .mirage-rail-app:focus-visible {
+    transform: none;
+  }
+}

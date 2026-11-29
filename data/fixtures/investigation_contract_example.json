@@ -1,0 +1,63 @@
+{
+  "request_example": {
+    "investigation_id": "inv-hero-001",
+    "identity_id": "id-tun-001",
+    "document_ids": ["doc-bank-001", "doc-emp-002", "doc-policy-003"],
+    "scope": ["banking", "insurance"]
+  },
+  "response_example": {
+    "investigation_id": "inv-hero-001",
+    "identity_id": "id-tun-001",
+    "document_ids": ["doc-bank-001", "doc-emp-002", "doc-policy-003"],
+    "engine_mode": "demo",
+    "simulated": true,
+    "simulation_notice": "Simulated investigation result — XGBoost service is not connected.",
+    "adapter_version": "demo-adapter-0.2.0",
+    "fixture_id": "hero-tunisia-s03-v1",
+    "status": "completed",
+    "started_at": "2026-03-04T09:15:02Z",
+    "completed_at": "2026-03-04T09:15:03Z",
+    "model_version": "deterministic-demo-v1",
+    "rule_set_version": "1.0.0",
+    "risk_index": 39.2,
+    "risk_band": "Limited-to-Moderate Priority (Heuristic)",
+    "risk_label": "Prioritization heuristic — not a fraud verdict",
+    "confidence": 0.98,
+    "findings": [
+      {
+        "id": "finding-001",
+        "rule_id": "TEMP-001",
+        "rule_version": "1.0.0",
+        "category": "temporal",
+        "severity": "high",
+        "status": "warning",
+        "confidence": 0.98,
+        "title": "Employment timeline inconsistency",
+        "explanation": "A salary transaction dated 2026-01-28 predates the recorded employment start date of 2026-03-01.",
+        "evidence": [
+          {
+            "document_id": "doc-bank-001",
+            "field": "transaction_date",
+            "value": "2026-01-28",
+            "page_number": 2,
+            "text_anchor": "line:14"
+          },
+          {
+            "document_id": "doc-emp-002",
+            "field": "employment_start_date",
+            "value": "2026-03-01",
+            "page_number": 1,
+            "text_anchor": "line:7"
+          }
+        ],
+        "related_entity_ids": ["node-person-001", "node-tx-001", "node-emp-001", "node-event-start"],
+        "recommended_action": "Verify the employment history and confirm whether the recorded start date is correct."
+      }
+    ],
+    "human_review": {
+      "status": "pending_review",
+      "reviewer_notes": null,
+      "updated_at": null
+    }
+  }
+}

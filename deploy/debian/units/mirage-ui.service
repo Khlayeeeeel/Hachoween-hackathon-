@@ -1,0 +1,28 @@
+[Unit]
+Description=MIRAGE Next.js Workstation Interface (Standalone Production)
+After=network.target mirage-core.service
+Wants=mirage-core.service mirage-desktop-bridge.service
+
+[Service]
+Type=simple
+User=mirage
+Group=mirage
+WorkingDirectory=/opt/mirage/frontend/.next/standalone
+EnvironmentFile=/etc/mirage/mirage.env
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+ExecStart=/usr/bin/node /opt/mirage/frontend/.next/standalone/server.js
+Restart=on-failure
+RestartSec=3
+StartLimitBurst=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+MemoryHigh=768M
+MemoryMax=1G
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
