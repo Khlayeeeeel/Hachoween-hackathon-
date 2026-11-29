@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     static_dir: Path = BACKEND_DIR / "frontend"
     max_generation_rows: int = Field(default=100_000, ge=100, le=1_000_000)
     max_batch_size: int = Field(default=1_000, ge=1, le=10_000)
+    max_dossier_upload_bytes: int = Field(default=50 * 1024 * 1024, ge=1_024, le=250 * 1024 * 1024)
     cors_origins: str = "http://localhost:3000"
     model_version: str = "1.0.0"
 

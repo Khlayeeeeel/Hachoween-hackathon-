@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "dossiers": {
+    "01_clean_claim": {
+      "scenario": "normal_claim",
+      "claim_id": "CLM-DEMO-0001"
+    },
+    "02_high_amount_claim": {
+      "scenario": "high_claim",
+      "claim_id": "CLM-DEMO-0002"
+    },
+    "03_repeated_claims": {
+      "scenario": "repeated_claims",
+      "claim_id": "CLM-DEMO-0003"
+    },
+    "04_new_provider_claim": {
+      "scenario": "suspicious_provider",
+      "claim_id": "CLM-DEMO-0004"
+    }
+  }
+}

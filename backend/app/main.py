@@ -11,10 +11,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.routes import anomaly, benchmark, data, health, models, prediction
+from app.api.routes import anomaly, benchmark, data, health, insurance, models, prediction
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
 from app.services.anomaly_service import AnomalyService
+from app.services.insurance_dossier_service import InsuranceDossierService
 from app.services.prediction_service import PredictionService
 from app.services.ulb_benchmark_service import ULBBenchmarkService
 
@@ -31,6 +32,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.anomaly_service = None
         app.state.prediction_service = None
         app.state.ulb_benchmark_service = None
+        app.state.insurance_dossier_service = None
         try:
             app.state.anomaly_service = AnomalyService.from_directory(active.artifact_dir / "anomaly")
         except (FileNotFoundError, ValueError) as error:
@@ -46,6 +48,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
         except (FileNotFoundError, ValueError) as error:
             logger.warning("ULB benchmark unavailable: %s", error)
+        if app.state.anomaly_service is not None and app.state.prediction_service is not None:
+            app.state.insurance_dossier_service = InsuranceDossierService(
+                anomaly=app.state.anomaly_service,
+                prediction=app.state.prediction_service,
+            )
         yield
 
     app = FastAPI(title=active.app_name, version=active.model_version, lifespan=lifespan)
@@ -69,7 +76,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logger.exception("Unhandled API error", exc_info=error)
         return JSONResponse(status_code=500, content={"error": "internal_server_error", "detail": "Unexpected server error"})
 
-    for router in (health.router, data.router, anomaly.router, prediction.router, models.router, benchmark.router):
+    for router in (health.router, data.router, anomaly.router, prediction.router, models.router, benchmark.router, insurance.router):
         app.include_router(router, prefix=active.api_prefix)
     if active.static_dir.is_dir():
         app.mount("/demo", StaticFiles(directory=str(active.static_dir), html=True), name="demo")

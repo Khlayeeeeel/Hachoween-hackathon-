@@ -29,6 +29,8 @@ uvicorn app.main:app --reload --port 8000
 
 Interactive ULB model lab: <http://localhost:8000/demo/>. Swagger: <http://localhost:8000/docs>. Models are loaded once during application startup. If an artifact is absent, its endpoint returns 503 with the exact training command.
 
+The same model lab now includes a local insurance dossier workflow: upload a ZIP containing scanned/digital PDFs, images, JSON, CSV, or TXT; RapidOCR extracts a strict claim feature contract; the persisted synthetic XGBoost and Isolation Forest models return per-dossier review scores. Install `requirements-ocr.txt`, then see [`docs/INSURANCE_OCR.md`](docs/INSURANCE_OCR.md). These scores are a hackathon research demonstration, not an automatic claim decision.
+
 ## Quality
 
 ```powershell

@@ -1,3 +1,6 @@
+import io
+import json
+import zipfile
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -83,3 +86,33 @@ def test_ulb_benchmark_interface(benchmark_client: TestClient) -> None:
     assert isolation_info["max_samples"] == 100
     assert len(isolation_info["selected_features"]) == 4
     assert benchmark_client.get("/demo/").status_code == 200
+
+
+def test_insurance_dossier_json_upload(client: TestClient) -> None:
+    claim = {
+        "claim_id": "CLM-API-1",
+        "claim_amount": 1500,
+        "currency": "TND",
+        "policy_age_days": 1200,
+        "customer_tenure_days": 1700,
+        "previous_event_count": 22,
+        "average_claim_amount": 1400,
+        "claims_last_24h": 1,
+        "claims_last_1h": 0,
+        "new_provider": False,
+        "weekend_claim": False,
+        "submission_hour": 12,
+        "previous_claims": 1,
+    }
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("api_test/claim.json", json.dumps(claim))
+    response = client.post("/api/v1/insurance/analyze-zip", content=buffer.getvalue(), headers={"content-type": "application/zip"})
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["dossier_count"] == 1
+    assert payload["dossiers"][0]["status"] == "SCORED"
+    assert payload["dossiers"][0]["claim"]["transaction_id"] == "CLM-API-1"
+    status_response = client.get("/api/v1/insurance/ocr-status")
+    assert status_response.status_code == 200
+    assert status_response.json()["available"] is True

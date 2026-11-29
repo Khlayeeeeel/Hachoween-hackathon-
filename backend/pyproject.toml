@@ -53,6 +53,6 @@ no_implicit_optional = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "xgboost.*", "joblib.*"]
+module = ["sklearn.*", "xgboost.*", "joblib.*", "PIL.*", "pymupdf.*", "rapidocr.*"]
 ignore_missing_imports = true
 

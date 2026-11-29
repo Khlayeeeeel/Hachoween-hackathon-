@@ -16,6 +16,7 @@
         </div>
         <nav aria-label="Page navigation">
           <a href="#overview" class="active">Overview</a>
+          <a href="#insurance">Insurance OCR</a>
           <a href="#tester">Test transactions</a>
           <a href="#mechanics">How it works</a>
           <a href="#limitations">Limitations</a>
@@ -56,6 +57,24 @@
               <div><small>Frauds</small><b id="test-frauds">—</b></div>
               <div><small>Baseline</small><b id="baseline-accuracy">—</b></div>
             </div>
+          </div>
+        </section>
+
+        <section id="insurance" class="section-block panel insurance-panel" aria-labelledby="insurance-title">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">OCR + FRAUD MODELS</p><h2 id="insurance-title">Analyse an insurance dossier</h2></div>
+            <a class="ghost-button" href="/api/v1/insurance/demo-archive">Download the 4 demo dossiers</a>
+          </div>
+          <div class="upload-zone">
+            <div><strong>Upload one ZIP</strong><p>Each top-level folder is one claim. Supports scanned PDF, PNG/JPG, digital PDF, JSON, CSV and TXT.</p></div>
+            <label class="file-picker"><input id="insurance-file" type="file" accept=".zip,application/zip" /><span id="insurance-file-name">Choose ZIP</span></label>
+            <button id="insurance-analyse" class="primary-button" type="button">Run OCR and models</button>
+          </div>
+          <p class="model-warning">Research demonstration trained on synthetic insurance scenarios. Results require human review and must not automatically reject a claim.</p>
+          <div id="insurance-progress" class="insurance-progress hidden">Extracting documents, running OCR, and scoring claims…</div>
+          <div id="insurance-results" class="hidden">
+            <div id="insurance-summary" class="insurance-summary"></div>
+            <div id="insurance-dossiers" class="dossier-grid"></div>
           </div>
         </section>
 
