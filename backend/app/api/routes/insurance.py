@@ -25,7 +25,20 @@ async def analyze_zip(
     limit = request.app.state.settings.max_dossier_upload_bytes
     if content_length > limit:
         raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="ZIP upload exceeds the configured limit")
-    content = await request.body()
+    content_type = request.headers.get("content-type", "")
+    if content_type.startswith("multipart/form-data"):
+        form = await request.form()
+        uploaded = form.get("file")
+        if not uploaded:
+            for val in form.values():
+                if hasattr(val, "read"):
+                    uploaded = val
+                    break
+        if not uploaded:
+            raise HTTPException(status_code=422, detail="No file found in multipart form data")
+        content = await uploaded.read()
+    else:
+        content = await request.body()
     if not content:
         raise HTTPException(status_code=422, detail="ZIP body is empty")
     if len(content) > limit:

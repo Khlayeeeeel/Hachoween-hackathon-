@@ -34,7 +34,7 @@ async function proxyToBackend(
       headers,
       body,
       cache: "no-store",
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(120000),
     });
 
     const resHeaders = new Headers();

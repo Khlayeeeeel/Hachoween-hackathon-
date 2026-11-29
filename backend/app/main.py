@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api.routes import anomaly, benchmark, data, health, insurance, models, prediction
+from app.api.routes import anomaly, assistant, benchmark, data, documents, health, insurance, knowledge, models, prediction
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
 from app.services.anomaly_service import AnomalyService
@@ -60,7 +60,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=active.allowed_origins,
         allow_credentials=True,
-        allow_methods=["GET", "POST"],
+        allow_methods=["*"],
         allow_headers=["*"],
     )
 
@@ -76,7 +76,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logger.exception("Unhandled API error", exc_info=error)
         return JSONResponse(status_code=500, content={"error": "internal_server_error", "detail": "Unexpected server error"})
 
-    for router in (health.router, data.router, anomaly.router, prediction.router, models.router, benchmark.router, insurance.router):
+    for router in (
+        health.router,
+        data.router,
+        anomaly.router,
+        prediction.router,
+        models.router,
+        benchmark.router,
+        insurance.router,
+        documents.router,
+        assistant.router,
+        knowledge.router,
+    ):
         app.include_router(router, prefix=active.api_prefix)
     if active.static_dir.is_dir():
         app.mount("/demo", StaticFiles(directory=str(active.static_dir), html=True), name="demo")
