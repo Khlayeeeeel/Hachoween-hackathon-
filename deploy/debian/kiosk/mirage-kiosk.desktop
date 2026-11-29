@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MIRAGE Workstation (Optional Kiosk)
+Comment=Launch MIRAGE Local AI Workstation in Chromium kiosk mode after services are ready
+Exec=/opt/mirage/deploy/debian/kiosk/launch-kiosk.sh
+Terminal=false
+Categories=Office;Utility;
+X-GNOME-Autostart-enabled=false

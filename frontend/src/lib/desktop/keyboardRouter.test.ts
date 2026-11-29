@@ -64,7 +64,23 @@ describe("Desktop keyboard router (Step 02D)", () => {
         "desktop",
         null
       ).type
-    ).toBe("toggle_launcher");
+    ).toBe("toggle_command_palette");
+
+    expect(
+      resolveKeyboardShortcut(
+        { key: "F1", ctrlKey: false, altKey: false, shiftKey: false, metaKey: false },
+        "desktop",
+        null
+      ).type
+    ).toBe("toggle_shortcut_help");
+
+    expect(
+      resolveKeyboardShortcut(
+        { key: "F8", ctrlKey: false, altKey: false, shiftKey: false, metaKey: false },
+        "desktop",
+        null
+      ).type
+    ).toBe("toggle_switcher");
 
     expect(
       resolveKeyboardShortcut(

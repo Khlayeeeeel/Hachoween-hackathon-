@@ -1,0 +1,37 @@
+{
+  "manifest_version": "1.0.0",
+  "project": "MIRAGE Hackathon MVP",
+  "synthetic_only": true,
+  "input_documents": [
+    "data/fixtures/documents/synthetic_payslip_and_statement.pdf",
+    "data/fixtures/documents/synthetic_scan_notice.png"
+  ],
+  "expected_extraction": "data/fixtures/documents/expected_extraction.json",
+  "knowledge_questions": [
+    {
+      "question": "What is the Net Salary for Atlas Tech Tunisia?",
+      "expected_insufficient_evidence": false,
+      "expected_page_number": 1,
+      "expected_substring": "3450.000 TND"
+    },
+    {
+      "question": "What is the nuclear reactor coolant temperature?",
+      "expected_insufficient_evidence": true
+    }
+  ],
+  "hero_investigation": {
+    "investigation_id": "inv-hero-001",
+    "contract_example": "data/fixtures/investigation_contract_example.json",
+    "expected_engine_mode": "demo",
+    "expected_simulated": true,
+    "expected_finding_rule": "TEMP-001",
+    "expected_confidence": 0.98
+  },
+  "voice_command_examples": [
+    "open documents",
+    "create folder HackathonCase",
+    "search HackathonCase",
+    "open latest investigation",
+    "run sudo rm -rf /"
+  ]
+}

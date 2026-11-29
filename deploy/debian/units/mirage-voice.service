@@ -1,0 +1,23 @@
+[Unit]
+Description=MIRAGE Optional Local Voice Transcription Service (Template)
+After=network.target
+
+[Service]
+Type=simple
+User=mirage
+Group=mirage
+EnvironmentFile=/etc/mirage/mirage.env
+# Configure local whisper.cpp server bound to 127.0.0.1 before enabling
+ExecStart=/usr/bin/env echo "Configure local whisper service before enabling mirage-voice.service"
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+MemoryHigh=1G
+MemoryMax=1536M
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+{
+  "pdf_fixture": "synthetic_payslip_and_statement.pdf",
+  "expected_page_count": 2,
+  "expected_dates": [
+    "2026-03-01",
+    "2026-02-01",
+    "2026-02-28",
+    "2026-01-28"
+  ],
+  "expected_currency_amounts": [
+    "3450.000 TND"
+  ],
+  "expected_references": [
+    "RIB-SYN-04991820",
+    "SYN-TN-2026-0041",
+    "TX-2026-0128",
+    "POL-TN-7731"
+  ],
+  "png_fixture": "synthetic_scan_notice.png",
+  "expected_png_status_without_ocr": "ocr_unavailable"
+}

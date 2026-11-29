@@ -10,10 +10,12 @@ import {
   GitBranch,
   HardDrive,
   Home,
+  Lock,
   Mic,
   Monitor,
   Settings,
 } from "lucide-react";
+import { logout } from "@/lib/auth";
 import { useMirageStore, type WorkspaceMode } from "@/lib/store";
 import { StatusBadge } from "@/components/StatusBadge";
 import type { HealthStatus } from "@/types/contracts";
@@ -165,6 +167,16 @@ export function WorkspaceShell({
               <Monitor className="h-3.5 w-3.5 text-mirage-accent" aria-hidden="true" />
               Desktop Shell
             </Link>
+
+            <button
+              type="button"
+              onClick={() => logout()}
+              title="Lock workstation (Passphrase: hackween)"
+              className="inline-flex items-center gap-1.5 rounded border border-mirage-border bg-mirage-bg px-2.5 py-1 text-xs text-mirage-muted hover:border-mirage-accent hover:text-mirage-ivory transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-mirage-accent"
+            >
+              <Lock className="h-3.5 w-3.5 text-mirage-accent" aria-hidden="true" />
+              Lock
+            </button>
 
             <Link
               href="/workspace/settings/system"

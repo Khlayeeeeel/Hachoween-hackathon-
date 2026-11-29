@@ -31,16 +31,21 @@ export function AssistantView() {
   } = useMirageStore();
   const { openApp } = useDesktopStore();
 
-  const [providerMode, setProviderMode] = useState<"local_whisper" | "text_fallback">(
-    "text_fallback"
-  );
-  const [whisperConfigured, setWhisperConfigured] = useState(false);
+  const [providerMode, setProviderMode] = useState<
+    "gemini_cloud" | "local_whisper" | "text_fallback"
+  >("text_fallback");
+  const [voiceConfigured, setVoiceConfigured] = useState(false);
   const [transcript, setTranscript] = useState("");
+  const [geminiReply, setGeminiReply] = useState<string | null>(null);
+  const [detectedLanguage, setDetectedLanguage] = useState<string | null>(null);
+  const [suggestedIntent, setSuggestedIntent] = useState<string | null>(null);
+  const [audioPreviewUrl, setAudioPreviewUrl] = useState<string | null>(null);
   const [parsedIntent, setParsedIntent] = useState<VoiceIntent | null>(null);
   const [permission, setPermission] = useState<PermissionDecision | null>(null);
   const [recording, setRecording] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [transcribing, setTranscribing] = useState(false);
+  const [processingSec, setProcessingSec] = useState(0);
   const [resultMsg, setResultMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [auditEvents, setAuditEvents] = useState<AuditEvent[]>([]);
@@ -58,7 +63,9 @@ export function AssistantView() {
       if (stRes.ok) {
         const st = await stRes.json();
         setProviderMode(st.provider_mode ?? "text_fallback");
-        setWhisperConfigured(Boolean(st.whisper_configured));
+        setVoiceConfigured(
+          Boolean(st.voice_configured ?? st.gemini_configured ?? st.whisper_configured)
+        );
       }
       if (audRes.ok) {
         const aud = await audRes.json();
@@ -73,6 +80,25 @@ export function AssistantView() {
     loadStatusAndAudit();
   }, [loadStatusAndAudit]);
 
+  useEffect(
+    () => () => {
+      if (audioPreviewUrl) URL.revokeObjectURL(audioPreviewUrl);
+    },
+    [audioPreviewUrl]
+  );
+
+  useEffect(() => {
+    if (!transcribing) {
+      setProcessingSec(0);
+      return;
+    }
+    const processingTimer = window.setInterval(
+      () => setProcessingSec((seconds) => seconds + 1),
+      1000
+    );
+    return () => window.clearInterval(processingTimer);
+  }, [transcribing]);
+
   const stopTimer = () => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
@@ -82,9 +108,9 @@ export function AssistantView() {
 
   const handleStartRecording = async () => {
     setError(null);
-    if (!whisperConfigured) {
+    if (!voiceConfigured) {
       setError(
-        "Local Whisper speech-to-text is not configured (`text_fallback` active). Type a command below instead."
+        "Gemini voice processing is not configured. Add the server-side API key or use typed input."
       );
       return;
     }
@@ -99,32 +125,62 @@ export function AssistantView() {
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const rec = new MediaRecorder(stream);
+      const preferredMimeType = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+      ].find((type) => MediaRecorder.isTypeSupported(type));
+      const rec = new MediaRecorder(
+        stream,
+        preferredMimeType ? { mimeType: preferredMimeType } : undefined
+      );
       chunksRef.current = [];
+      setGeminiReply(null);
+      setDetectedLanguage(null);
+      setSuggestedIntent(null);
       rec.ondataavailable = (ev) => {
         if (ev.data.size > 0) chunksRef.current.push(ev.data);
       };
       rec.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+        const blob = new Blob(chunksRef.current, {
+          type: rec.mimeType || "audio/webm",
+        });
+        setAudioPreviewUrl((current) => {
+          if (current) URL.revokeObjectURL(current);
+          return URL.createObjectURL(blob);
+        });
         setTranscribing(true);
+        const controller = new AbortController();
+        const requestTimeout = window.setTimeout(() => controller.abort(), 35_000);
         try {
           const form = new FormData();
-          form.append("file", blob, "push-to-talk.webm");
+          form.append("file", blob, "mirage-voice-command.webm");
           const res = await fetch("/api/v1/assistant/transcribe", {
             method: "POST",
             body: form,
+            signal: controller.signal,
           });
           const data = await res.json();
           if (!res.ok) {
-            throw new Error(data?.error?.message ?? "Transcription unavailable.");
+            throw new Error(
+              data?.detail ?? data?.error?.message ?? "Voice processing unavailable."
+            );
           }
           setTranscript(data.transcript ?? "");
+          setGeminiReply(data.reply ?? null);
+          setDetectedLanguage(data.language ?? null);
+          setSuggestedIntent(data.suggested_intent ?? null);
         } catch (err) {
           setError(
-            err instanceof Error ? err.message : "Local transcription failed."
+            err instanceof DOMException && err.name === "AbortError"
+              ? "Gemini did not respond within 35 seconds. Please retry or use typed input."
+              : err instanceof Error
+                ? err.message
+                : "Gemini voice processing failed."
           );
         } finally {
+          window.clearTimeout(requestTimeout);
           setTranscribing(false);
         }
       };
@@ -278,7 +334,7 @@ export function AssistantView() {
             Allowlisted Command Assistant
           </h1>
           <p className="mt-1 text-xs text-mirage-muted">
-            Push-to-talk local voice and typed command layer restricted to 7
+            Push-to-talk voice and typed command layer restricted to 7
             allowlisted product intents. Never executes arbitrary shell or PTY
             commands.
           </p>
@@ -286,7 +342,7 @@ export function AssistantView() {
 
         <span
           className={`rounded border px-2.5 py-1 font-mono text-xs ${
-            providerMode === "local_whisper"
+            providerMode !== "text_fallback"
               ? "border-mirage-valid/50 bg-mirage-valid/15 text-mirage-valid"
               : "border-mirage-warning/50 bg-mirage-warning/15 text-mirage-warning"
           }`}
@@ -300,12 +356,14 @@ export function AssistantView() {
         <div className="space-y-1">
           <div className="flex items-center gap-1.5 font-semibold text-mirage-ivory">
             <ShieldCheck className="h-4 w-4 text-mirage-valid" aria-hidden="true" />
-            Local-Only Audio &amp; Command Boundary
+            Voice Processing &amp; Command Boundary
           </div>
           <p className="text-mirage-muted">
-            {whisperConfigured
-              ? "Audio is transcribed locally via whisper.cpp and temporary audio files are deleted immediately after transcription."
-              : "Local Whisper is not configured; typed text fallback is active (not labelled as speech recognition)."}
+            {providerMode === "gemini_cloud"
+              ? "After you stop recording, audio is sent to Google Gemini for transcription and intent suggestion. This is a bounded upload request, not live word-by-word streaming. MIRAGE does not persist the raw recording or execute the suggestion automatically."
+              : providerMode === "local_whisper"
+                ? "Audio is transcribed locally via whisper.cpp and temporary audio files are deleted after transcription."
+                : "Voice processing is not configured; typed text fallback is active."}
           </p>
         </div>
 
@@ -317,12 +375,12 @@ export function AssistantView() {
               disabled={transcribing}
               className="inline-flex items-center gap-1.5 rounded border border-mirage-border bg-mirage-bg px-3 py-2 text-xs font-medium text-mirage-ivory hover:border-mirage-accent disabled:opacity-50"
             >
-              {whisperConfigured ? (
+              {voiceConfigured ? (
                 <Mic className="h-3.5 w-3.5 text-mirage-accent" aria-hidden="true" />
               ) : (
                 <MicOff className="h-3.5 w-3.5 text-mirage-warning" aria-hidden="true" />
               )}
-              Push to Talk
+              {transcribing ? `Processing with Gemini (${processingSec}s)` : "Push to Talk"}
             </button>
           ) : (
             <button
@@ -336,6 +394,39 @@ export function AssistantView() {
           )}
         </div>
       </div>
+
+      {(audioPreviewUrl || geminiReply) && (
+        <section className="rounded border border-mirage-accent/40 bg-mirage-accent/10 p-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-mirage-accent">
+                Gemini voice result
+              </div>
+              <div className="mt-1 text-[11px] text-mirage-muted">
+                {detectedLanguage ? `Language: ${detectedLanguage}` : "Recorded audio preview"}
+                {suggestedIntent ? ` · Suggested intent: ${suggestedIntent}` : ""}
+              </div>
+            </div>
+            {audioPreviewUrl && (
+              <audio
+                controls
+                preload="metadata"
+                src={audioPreviewUrl}
+                aria-label="Recorded voice command preview"
+                className="h-8 max-w-full"
+              />
+            )}
+          </div>
+          {geminiReply && (
+            <p className="mt-3 text-sm leading-6 text-mirage-ivory" aria-live="polite">
+              {geminiReply}
+            </p>
+          )}
+          <p className="mt-2 text-[11px] text-mirage-warning">
+            This is a suggestion only. Review the editable transcript and permission preview before execution.
+          </p>
+        </section>
+      )}
 
       {/* Editable Transcript / Text Fallback Command Form */}
       <section className="rounded border border-mirage-border bg-mirage-surface p-5 space-y-4">

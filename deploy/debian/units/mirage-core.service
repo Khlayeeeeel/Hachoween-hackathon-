@@ -1,0 +1,26 @@
+[Unit]
+Description=MIRAGE Local Application Core (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=mirage
+Group=mirage
+WorkingDirectory=/opt/mirage/backend
+EnvironmentFile=/etc/mirage/mirage.env
+ExecStart=/opt/mirage/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+StartLimitBurst=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mirage /home/mirage/Workspace
+MemoryHigh=1500M
+MemoryMax=2G
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

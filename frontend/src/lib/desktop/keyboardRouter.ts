@@ -11,6 +11,10 @@ export interface KeyboardShortcutAction {
   type:
     | "close_transient"
     | "toggle_launcher"
+    | "toggle_command_palette"
+    | "toggle_switcher"
+    | "toggle_shortcut_help"
+    | "focus_system_rail"
     | "open_app"
     | "cycle_windows"
     | "close_active_window"
@@ -66,6 +70,10 @@ export function resolveKeyboardShortcut(
 ): KeyboardShortcutAction {
   const key = e.key.toLowerCase();
 
+  if (e.key === "F11" || e.key === "F12") {
+    return { type: "passthrough" };
+  }
+
   // Layer 1: modal/permission dialog captures Escape only
   if (layer === "permission_modal") {
     if (e.key === "Escape") return { type: "close_transient" };
@@ -75,7 +83,14 @@ export function resolveKeyboardShortcut(
   // Layer 2: active terminal receives normal terminal keys (Ctrl+C, Ctrl+F, Delete, F2, etc.)
   // Only explicit desktop chord combinations outside normal terminal usage are intercepted
   if (layer === "terminal") {
+    if (e.key === "F1") return { type: "toggle_shortcut_help" };
+    if (e.key === "F8") return { type: "toggle_switcher" };
+    if (e.key === "F9") return { type: "open_app", appId: "terminal" };
+    if (e.key === "F10") return { type: "focus_system_rail" };
     if (e.ctrlKey && (e.code === "Space" || e.key === " ")) {
+      return { type: "toggle_command_palette" };
+    }
+    if (e.ctrlKey && e.key === "Escape") {
       return { type: "toggle_launcher" };
     }
     if (e.ctrlKey && e.shiftKey && e.key === "Escape") {
@@ -92,22 +107,34 @@ export function resolveKeyboardShortcut(
 
   // Layer 3: text inputs/editors should not lose typing to single-key shortcuts like Delete/F2
   if (layer === "input_editor") {
-    if (e.key === "Escape") return { type: "close_transient" };
-    if (e.ctrlKey && (e.key === " " || e.key === "Spacebar")) {
+    if (e.ctrlKey && e.key === "Escape") {
       return { type: "toggle_launcher" };
+    }
+    if (e.key === "Escape") return { type: "close_transient" };
+    if (e.key === "F1") return { type: "toggle_shortcut_help" };
+    if (e.ctrlKey && (e.key === " " || e.key === "Spacebar")) {
+      return { type: "toggle_command_palette" };
     }
     return { type: "passthrough" };
   }
 
   // Layer 3b/4: focused app & desktop shortcuts
-  if (e.key === "Escape") return { type: "close_transient" };
-  if (e.ctrlKey && (e.key === " " || e.key === "Spacebar")) {
+  if (e.ctrlKey && e.key === "Escape") {
     return { type: "toggle_launcher" };
+  }
+  if (e.key === "Escape") return { type: "close_transient" };
+  if (e.key === "F1") return { type: "toggle_shortcut_help" };
+  if (e.key === "F3") return { type: "app_search" };
+  if (e.key === "F8") return { type: "toggle_switcher" };
+  if (e.key === "F9") return { type: "open_app", appId: "terminal" };
+  if (e.key === "F10") return { type: "focus_system_rail" };
+  if (e.ctrlKey && (e.key === " " || e.key === "Spacebar")) {
+    return { type: "toggle_command_palette" };
   }
   if (e.ctrlKey && e.altKey && key === "t") {
     return { type: "open_app", appId: "terminal" };
   }
-  if (e.ctrlKey && e.altKey && key === "f") {
+  if (e.ctrlKey && e.shiftKey && key === "e") {
     return { type: "open_app", appId: "files" };
   }
   if (e.ctrlKey && e.shiftKey && e.key === "Escape") {
@@ -116,11 +143,17 @@ export function resolveKeyboardShortcut(
   if (e.altKey && e.key === "Tab") {
     return { type: "cycle_windows", reverse: e.shiftKey };
   }
+  if (e.ctrlKey && e.key === "Tab") {
+    return { type: "cycle_windows", reverse: e.shiftKey };
+  }
   if (e.altKey && e.key === "F4") {
     return { type: "close_active_window" };
   }
   if (e.ctrlKey && !e.altKey && key === "f") {
     return { type: "app_search" };
+  }
+  if (e.ctrlKey && e.shiftKey && (key === "?" || key === "/")) {
+    return { type: "toggle_shortcut_help" };
   }
   if (activeAppId === "files") {
     if (e.key === "F2") return { type: "file_rename" };

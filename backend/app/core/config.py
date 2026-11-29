@@ -3,7 +3,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -12,7 +12,12 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     """Runtime settings loaded from environment variables prefixed with MIRAGE_."""
 
-    model_config = SettingsConfigDict(env_prefix="MIRAGE_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="MIRAGE_",
+        env_file=".env",
+        extra="ignore",
+        populate_by_name=True,
+    )
 
     app_name: str = "MIRAGE AI Backend"
     api_prefix: str = "/api/v1"
@@ -28,6 +33,17 @@ class Settings(BaseSettings):
     max_dossier_upload_bytes: int = Field(default=50 * 1024 * 1024, ge=1_024, le=250 * 1024 * 1024)
     cors_origins: str = "http://localhost:3000"
     model_version: str = "1.0.0"
+    gemini_api_key: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("MIRAGE_GEMINI_API_KEY", "GEMINI_API_KEY", "API_KEY"),
+    )
+    gemini_model: str = Field(
+        default="gemini-3.5-flash-lite",
+        validation_alias=AliasChoices("MIRAGE_GEMINI_MODEL", "GEMINI_MODEL"),
+    )
+    gemini_max_audio_bytes: int = Field(default=8 * 1024 * 1024, ge=1_024, le=20 * 1024 * 1024)
+    gemini_request_timeout_ms: int = Field(default=15_000, ge=5_000, le=60_000)
+    gemini_retry_attempts: int = Field(default=2, ge=1, le=3)
 
     @property
     def allowed_origins(self) -> list[str]:
